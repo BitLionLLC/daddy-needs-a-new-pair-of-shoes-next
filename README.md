@@ -1,6 +1,6 @@
 # Daddy Needs a New Pair of Shoes: website
 
-The site for the game in `../daddy-needs-a-new-pair-of-shoes-godot`: a trailer, a web demo, and a feedback form.
+The site for the game in `../daddy-needs-a-new-pair-of-shoes-godot`: a trailer, the alpha to play in the browser, and a feedback form.
 
 ```bash
 npm install
@@ -13,7 +13,7 @@ The form sends mail with nodemailer. Copy `.env.example` to `.env.local` and fil
 
 ## Updating the game or trailer
 
-Exports the "Web demo" preset into `public/game` and copies `store/trailer.mp4`. Needs Godot and its export templates.
+Exports the "Web playtest" preset (the whole game, plus a Feedback button) into `public/game` and copies `store/trailer.mp4`. Needs Godot and its export templates.
 
 ```bash
 npm run update-game
@@ -22,4 +22,4 @@ npm run update-game
 ## When the game is on Steam
 
 1. In `src/config.ts`, set `steamUrl`, and set `playable` to `false`.
-2. Delete `public/game`, so the demo can't be opened by its address either.
+2. Delete `public/game`, so the alpha can't be opened by its address either.

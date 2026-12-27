@@ -316,7 +316,7 @@ li:hover > .member {
   outline: none;
 }
 
-/* Trailer and demo: as wide as fits, without being taller than the window. */
+/* Trailer and game: as wide as fits, without being taller than the window. */
 
 .trailer video,
 .table-frame {
@@ -354,8 +354,47 @@ li:hover > .member {
   filter: brightness(0.45);
 }
 
-.table-frame .button {
+.play-buttons {
   position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+/* Full screen, or covering the page where there is no full screen. */
+.table-frame:fullscreen,
+.table-frame.covering {
+  max-width: none;
+  aspect-ratio: auto;
+  border: 0;
+  outline: 0;
+}
+
+.table-frame.covering {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  margin: 0;
+}
+
+/* On an upright phone, the game's carpet doesn't reach any further down. */
+.table-frame:fullscreen iframe,
+.table-frame.covering iframe {
+  max-height: 180vw;
+}
+
+.uncover {
+  position: absolute;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right));
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0;
+  opacity: 0.75;
+}
+
+.is-covered {
+  overflow: hidden;
 }
 
 .table-frame iframe {
@@ -364,15 +403,17 @@ li:hover > .member {
   border: 0;
 }
 
-.demo-notes {
+.play-notes {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem 2rem;
+  /* Lines the button up with the game's edge. */
+  max-width: min(1100px, 125svh);
 }
 
-.demo-notes p {
+.play-notes p {
   flex: 1 1 20rem;
   max-width: 62ch;
 }

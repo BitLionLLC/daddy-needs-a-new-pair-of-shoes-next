@@ -6,7 +6,8 @@ export const KINDS = {
 };
 export type Kind = keyof typeof KINDS;
 
-export const MAX_MESSAGE = 4000;
+/** Room for a report from the game, which lists up to 20 runs and 10 errors. */
+export const MAX_MESSAGE = 12_000;
 export const MAX_EMAIL = 254;
 
 export const isKind = (value: string): value is Kind => Object.hasOwn(KINDS, value);

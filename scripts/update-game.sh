@@ -1,6 +1,6 @@
 #!/bin/sh
-# Exports the web demo from the Godot project into public/game, and copies the
-# trailer. Run it after changing the game, then commit the result.
+# Exports the whole game from the Godot project into public/game, as a playtest,
+# and copies the trailer. Run it after changing the game, then commit the result.
 #   npm run update-game
 # GAME_DIR and GODOT can point somewhere else.
 set -e
@@ -13,7 +13,7 @@ GODOT="${GODOT:-/Applications/Godot.app/Contents/MacOS/Godot}"
 NEW="$(mktemp -d)"
 trap 'rm -rf "$NEW"' EXIT
 "$GODOT" --headless --path "$GAME_DIR" --import > /dev/null 2>&1
-"$GODOT" --headless --path "$GAME_DIR" --export-release "Web demo" "$NEW/index.html"
+"$GODOT" --headless --path "$GAME_DIR" --export-release "Web playtest" "$NEW/index.html"
 # Godot's license asks for its notice to travel with the game.
 "$GODOT" --headless --path "$GAME_DIR" --script res://tools/write_licenses.gd -- "$NEW/LICENSES.txt" > /dev/null
 for file in index.html index.js index.wasm index.pck LICENSES.txt; do

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Demo } from "@/components/demo";
 import { FeedbackForm } from "@/components/feedback-form";
+import { Game } from "@/components/game";
 import { HeroStage } from "@/components/hero-stage";
 import { RailMember } from "@/components/sprites";
 import { site } from "@/config";
@@ -35,7 +35,7 @@ export default function Home() {
             )}
             {playable && (
               <a className={`button ${steamUrl ? "button-plain" : "button-red"}`} href="#play">
-                Play the free demo
+                Play the free alpha
               </a>
             )}
             <a className="button button-plain" href="#trailer">
@@ -60,8 +60,12 @@ export default function Home() {
 
         {playable && (
           <section id="play" className="band play">
-            <h2>Win him three pairs, right here</h2>
-            <Demo />
+            <h2>Play the whole game, right here</h2>
+            <p className="lede">
+              This is the alpha, with nothing held back: eight pairs of shoes, 24 friends, four bosses, and endless mode. Some friends,
+              dice, and harder difficulties have to be earned. Please break something, then tell us about it.
+            </p>
+            <Game />
           </section>
         )}
 
@@ -81,6 +85,11 @@ export default function Home() {
 
         <section id="feedback" className="band talk">
           <h2>Tell us how it went</h2>
+          {playable && (
+            <p className="lede">
+              Found a bug? Press Feedback in the game&apos;s menu to copy a report, then paste it here and say what happened.
+            </p>
+          )}
           <FeedbackForm />
         </section>
       </main>
