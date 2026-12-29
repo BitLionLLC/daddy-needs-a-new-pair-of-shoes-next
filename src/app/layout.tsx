@@ -28,12 +28,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${body.variable} ${pixel.variable}`}>
       <body>
         {children}
-        <Script src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
+        {/* Page-view triggers wait for the gtm.js event, so it goes in before the container loads. */}
         <Script id="google-tag">
           {`window.dataLayer = window.dataLayer || [];
+dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());`}
         </Script>
+        <Script src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`} />
       </body>
     </html>
   );
