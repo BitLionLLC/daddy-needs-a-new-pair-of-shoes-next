@@ -3,12 +3,13 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { sendFeedback, type FeedbackState } from "@/app/actions";
 import { KINDS, MAX_EMAIL, MAX_MESSAGE, type Kind } from "@/lib/feedback";
+import { Recaptcha } from "./recaptcha";
 import { Dad, type Mood } from "./sprites";
 
 const MOOD_FOR: Record<Kind, Mood> = { love: "proud", bug: "sweating", idea: "hopeful" };
 const START: FeedbackState = { status: "idle", attempt: 0, values: { kind: "love", message: "", email: "" } };
 
-export function FeedbackForm() {
+export function FeedbackForm({ recaptchaSiteKey }: { recaptchaSiteKey?: string }) {
   const [state, action, isPending] = useActionState(sendFeedback, START);
   const [kind, setKind] = useState<Kind>("love");
   // The answer someone has moved on from, by asking to write another message.
@@ -41,7 +42,7 @@ export function FeedbackForm() {
           </button>
         </div>
       ) : (
-        // A new key puts back what was typed, since React empties a form after sending it.
+        // A new key puts back what was typed, since React empties a form after sending it. It also resets the reCAPTCHA.
         <form key={state.attempt} action={action} className="slip">
           <fieldset>
             <legend>What is it?</legend>
@@ -68,6 +69,7 @@ export function FeedbackForm() {
             <label htmlFor="website">Leave this empty</label>
             <input id="website" name="website" tabIndex={-1} autoComplete="off" />
           </div>
+          <Recaptcha siteKey={recaptchaSiteKey} />
           {state.status === "error" && (
             <p ref={answer} tabIndex={-1} role="alert" className="error">
               {state.error}

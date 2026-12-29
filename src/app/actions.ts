@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { isKind, KINDS, MAX_EMAIL, MAX_MESSAGE, type Kind } from "@/lib/feedback";
 import { mailOwner } from "@/lib/mail";
+import { isHuman } from "@/lib/recaptcha";
 
 export interface FeedbackState {
   status: "idle" | "sent" | "error";
@@ -51,9 +52,19 @@ export async function sendFeedback(previous: FeedbackState, form: FormData): Pro
   if (email && (email.length > MAX_EMAIL || !/^[^\s@,;:<>"()[\]\\]+@[^\s@,;:<>"()[\]\\]+\.[^\s@,;:<>"()[\]\\]+$/.test(email)))
     return refuse("That email address doesn't look right. You can also leave it empty.");
 
+  const token = read("g-recaptcha-response");
+  if (!token) return refuse("Tick the \"I'm not a robot\" box first.");
+
   const request = await headers();
   if (isFlooding(request.get("x-forwarded-for")?.split(",")[0].trim() || "unknown"))
     return refuse("That's a lot of feedback. Try again in ten minutes.");
+
+  try {
+    if (!(await isHuman(token))) return refuse("The robot check ran out. Tick the box again, then send.");
+  } catch (error) {
+    console.error("[feedback] robot check failed:", (error as Error).message);
+    return refuse("The robot check isn't working. Your message is still here, so please try again in a bit.");
+  }
 
   const start = message.replace(/\s+/g, " ");
   try {

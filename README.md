@@ -9,7 +9,7 @@ npm run dev
 
 ## Feedback email
 
-The form sends mail with nodemailer. Copy `.env.example` to `.env.local` and fill in `SMTP_USER` and `SMTP_PASS`. On the live site, set the same values in the host's settings.
+The form sends mail with nodemailer. Copy `.env.example` to `.env.local` and fill in `SMTP_USER` and `SMTP_PASS`, plus the two reCAPTCHA keys (v2 checkbox), without which nothing is sent. On the live site, set the same values in the host's settings.
 
 ## Updating the game or trailer
 

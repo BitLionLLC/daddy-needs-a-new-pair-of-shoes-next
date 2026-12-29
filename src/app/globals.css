@@ -563,6 +563,13 @@ kbd {
   left: -9999px;
 }
 
+/* As tall as Google's checkbox, so the button doesn't jump when it loads. */
+.recaptcha {
+  width: 100%;
+  min-height: 78px;
+  margin-top: 0.75rem;
+}
+
 .error {
   margin-top: 0.5rem;
   color: var(--red-dark);

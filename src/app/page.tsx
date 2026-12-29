@@ -90,7 +90,7 @@ export default function Home() {
               Found a bug? Press Feedback in the game&apos;s menu to copy a report, then paste it here and say what happened.
             </p>
           )}
-          <FeedbackForm />
+          <FeedbackForm recaptchaSiteKey={process.env.NEXT_RECAPTCHA_SITE_KEY} />
         </section>
       </main>
 
